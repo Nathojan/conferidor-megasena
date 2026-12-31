@@ -31,7 +31,12 @@ async function buscarApiCaixa(jogoId: JogoId, concurso: number | null): Promise<
   const res = await fetch(`https://servicebus2.caixa.gov.br/portaldeloterias/api/${jogo.slug}/${concurso ?? ''}`, {
     cache: 'no-store',
     signal: AbortSignal.timeout(10000),
-    headers: { Accept: 'application/json' },
+    headers: {
+      Accept: 'application/json',
+      Origin: 'https://loterias.caixa.gov.br',
+      Referer: 'https://loterias.caixa.gov.br/',
+      'User-Agent': 'Mozilla/5.0',
+    },
   })
   if (!res.ok) throw new Error('Resultado indisponível')
   const json = (await res.json()) as ApiCaixa

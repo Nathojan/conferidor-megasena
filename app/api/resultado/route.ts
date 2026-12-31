@@ -21,7 +21,8 @@ export async function GET(request: Request) {
   try {
     const resultado = await consultarResultado(jogoParam, concurso)
     return NextResponse.json(resultado)
-  } catch {
+  } catch (error) {
+    console.error('Falha ao consultar o resultado oficial da Caixa:', error)
     return NextResponse.json(
       {
         erro: 'Não consegui buscar o resultado oficial agora (talvez ainda não tenha sido divulgado). Tente novamente ou insira as dezenas manualmente.',
