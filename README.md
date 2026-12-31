@@ -49,13 +49,7 @@ A qualidade da leitura depende da nitidez da imagem e da legibilidade dos númer
 
 ## Resultados oficiais
 
-A consulta oficial tenta primeiro a API comunitária:
-
-```text
-https://loteriascaixa-api.herokuapp.com
-```
-
-Caso ela não esteja disponível, o projeto consulta a API do portal de loterias da Caixa:
+A aplicação consulta diretamente a API do portal oficial das Loterias CAIXA:
 
 ```text
 https://servicebus2.caixa.gov.br/portaldeloterias/api
@@ -63,7 +57,7 @@ https://servicebus2.caixa.gov.br/portaldeloterias/api
 
 Também é possível inserir as dezenas sorteadas manualmente.
 
-> **Observação:** este projeto não confere prêmios especiais como time do coração da Timemania, mês da sorte do Dia de Sorte ou o segundo sorteio da Dupla Sena. Confira sempre o resultado no site oficial da Caixa.
+> **Observação:** este é um projeto independente, sem afiliação ou endosso da CAIXA. Ele não confere prêmios especiais como time do coração da Timemania, mês da sorte do Dia de Sorte ou o segundo sorteio da Dupla Sena. Confira sempre o resultado e as regras no [site oficial da CAIXA](https://loterias.caixa.gov.br/).
 
 ## Tecnologias
 

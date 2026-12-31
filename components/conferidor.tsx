@@ -76,12 +76,35 @@ export function Conferidor() {
       </div>
 
       <footer className="border-t">
-        <p className="mx-auto w-full max-w-6xl px-4 py-6 text-xs leading-relaxed text-muted-foreground md:px-8">
-          Suas apostas e resultados ficam guardados apenas neste navegador (cache local), separados por jogo, e não são
-          enviados para nenhum servidor. Limpar os dados do navegador apaga as listas. Confira sempre o resultado no site
-          oficial da Caixa — prêmios extras como time do coração (Timemania), mês da sorte (Dia de Sorte) e o 2º sorteio
-          (Dupla Sena) não são conferidos aqui.
-        </p>
+        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-6 text-xs leading-relaxed text-muted-foreground md:px-8">
+          <p>
+            Este é um projeto independente, sem afiliação ou endosso da Caixa Econômica Federal. Os resultados são
+            consultados diretamente no{' '}
+            <a
+              href="https://loterias.caixa.gov.br/"
+              target="_blank"
+              rel="noreferrer"
+              className="underline underline-offset-2"
+            >
+              portal oficial das Loterias CAIXA
+            </a>
+            . Confirme sempre o resultado e as regras no portal oficial. Prêmios extras como time do coração
+            (Timemania), mês da sorte (Dia de Sorte) e o 2º sorteio (Dupla Sena) não são conferidos aqui.
+          </p>
+          <p>
+            Suas apostas e resultados ficam guardados apenas neste navegador (armazenamento local) e não são enviados
+            para um servidor. Fotos são processadas no navegador. Ao consultar um resultado, a modalidade e o número do
+            concurso são enviados ao servidor da aplicação para buscar os dados na CAIXA. Em produção, usamos Vercel
+            Analytics para métricas de navegação. Limpar os dados do navegador apaga suas listas.
+          </p>
+          <p>
+            Desenvolvido por{' '}
+            <a href="https://github.com/Nathojan" className="underline underline-offset-2">
+              Nathojan
+            </a>
+            .
+          </p>
+        </div>
       </footer>
     </main>
   )
