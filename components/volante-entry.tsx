@@ -3,13 +3,14 @@
 import { useMemo, useState } from 'react'
 import { Dices, Eraser } from 'lucide-react'
 import { pad, surpresinha, validarNumeros, type Jogo } from '@/lib/jogos'
+import type { ResultadoAdicao } from '@/lib/local-store'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 
 type Props = {
   jogo: Jogo
-  onAdicionar: (apostas: { nome: string; numeros: number[] }[]) => void
+  onAdicionar: (apostas: { nome: string; numeros: number[] }[]) => ResultadoAdicao
 }
 
 export function VolanteEntry({ jogo, onAdicionar }: Props) {
@@ -46,7 +47,11 @@ export function VolanteEntry({ jogo, onAdicionar }: Props) {
       setMensagem({ tipo: 'erro', texto: erro })
       return
     }
-    onAdicionar([{ nome, numeros }])
+    const resultado = onAdicionar([{ nome, numeros }])
+    if (resultado.duplicadas) {
+      setMensagem({ tipo: 'erro', texto: 'Esta aposta já foi cadastrada; não foi salva novamente.' })
+      return
+    }
     setMensagem({ tipo: 'ok', texto: `Aposta salva neste navegador: ${numeros.map(pad).join(' ')}.` })
     setSelecionados([])
     setNome('')

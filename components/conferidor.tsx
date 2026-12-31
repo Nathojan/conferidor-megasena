@@ -92,10 +92,8 @@ export function Conferidor() {
             (Timemania), mês da sorte (Dia de Sorte) e o 2º sorteio (Dupla Sena) não são conferidos aqui.
           </p>
           <p>
-            Suas apostas e resultados ficam guardados apenas neste navegador (armazenamento local) e não são enviados
-            para um servidor. Fotos são processadas no navegador. Ao consultar um resultado, a modalidade e o número do
-            concurso são enviados ao servidor da aplicação para buscar os dados na CAIXA. Em produção, usamos Vercel
-            Analytics para métricas de navegação. Limpar os dados do navegador apaga suas listas.
+            Suas apostas e resultados ficam guardados apenas neste navegador e não são enviados
+            para um servidor.
           </p>
           <p>
             Desenvolvido por{' '}

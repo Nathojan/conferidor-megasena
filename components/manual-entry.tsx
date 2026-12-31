@@ -3,13 +3,14 @@
 import { useState } from 'react'
 import { FileUp } from 'lucide-react'
 import { parseNumeros, validarNumeros, type Jogo } from '@/lib/jogos'
+import type { ResultadoAdicao } from '@/lib/local-store'
 import { converterArquivoParaLinhas } from '@/lib/arquivo-apostas'
 import { Button } from '@/components/ui/button'
 import { Textarea } from '@/components/ui/textarea'
 
 type Props = {
   jogo: Jogo
-  onAdicionar: (apostas: { nome: string; numeros: number[] }[]) => void
+  onAdicionar: (apostas: { nome: string; numeros: number[] }[]) => ResultadoAdicao
 }
 
 function interpretar(texto: string, jogo: Jogo) {
@@ -44,9 +45,16 @@ export function ManualEntry({ jogo, onAdicionar }: Props) {
       setMensagem({ tipo: 'erro', texto: 'Digite pelo menos uma aposta.' })
       return
     }
-    onAdicionar(apostas)
+    const resultado = onAdicionar(apostas)
     setTexto('')
-    setMensagem({ tipo: 'ok', texto: `${apostas.length} aposta(s) salva(s) neste navegador.` })
+    setMensagem({
+      tipo: 'ok',
+      texto: resultado.duplicadas
+        ? resultado.adicionadas
+          ? `${resultado.adicionadas} aposta(s) salva(s); ${resultado.duplicadas} duplicada(s) ignorada(s).`
+          : `Nenhuma aposta nova foi salva; ${resultado.duplicadas} duplicada(s) ignorada(s).`
+        : `${resultado.adicionadas} aposta(s) salva(s) neste navegador.`,
+    })
   }
 
   async function carregarArquivos(arquivos: FileList | null) {

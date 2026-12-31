@@ -1,6 +1,7 @@
 'use client'
 
 import type { Jogo } from '@/lib/jogos'
+import type { ResultadoAdicao } from '@/lib/local-store'
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import { ImageImport } from '@/components/image-import'
 import { ManualEntry } from '@/components/manual-entry'
@@ -8,7 +9,7 @@ import { VolanteEntry } from '@/components/volante-entry'
 
 type Props = {
   jogo: Jogo
-  onAdicionar: (apostas: { nome: string; numeros: number[] }[]) => void
+  onAdicionar: (apostas: { nome: string; numeros: number[] }[]) => ResultadoAdicao
 }
 
 export function BetInput({ jogo, onAdicionar }: Props) {

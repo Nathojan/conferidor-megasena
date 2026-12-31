@@ -25,6 +25,7 @@ Cada modalidade possui regras próprias de quantidade de dezenas e faixa de núm
 - Cadastro pelo volante interativo.
 - Importação de fotos com OCR local via Tesseract.js.
 - Importação de apostas por texto, `.txt` ou `.csv`.
+- Bloqueio de apostas com as mesmas dezenas já cadastradas na modalidade, inclusive em lotes importados.
 - Geração de uma surpresinha para os jogos compatíveis.
 - Salvamento separado por modalidade com `localStorage`.
 - Migração dos dados da versão anterior da Mega-Sena.

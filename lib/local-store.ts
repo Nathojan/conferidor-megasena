@@ -16,6 +16,7 @@ const CHAVE_ANTIGA = 'conferidor-mega:v1'
 
 export type EstadoJogo = { apostas: Aposta[]; resultado: Resultado | null }
 export type Estado = { jogo: JogoId; porJogo: Record<JogoId, EstadoJogo> }
+export type ResultadoAdicao = { adicionadas: number; duplicadas: number }
 
 let estado: Estado | null = null
 const ouvintes = new Set<() => void>()
@@ -163,10 +164,18 @@ export function definirJogo(jogo: JogoId) {
   definir({ ...atual, jogo })
 }
 
-export function adicionarApostas(jogoId: JogoId, novas: { nome: string; numeros: number[] }[]) {
+export function adicionarApostas(jogoId: JogoId, novas: { nome: string; numeros: number[] }[]): ResultadoAdicao {
   const atual = carregar()
   const doJogo = atual.porJogo[jogoId]
+  const chavesExistentes = new Set(doJogo.apostas.map((a) => [...a.numeros].sort((x, y) => x - y).join(',')))
+  const unicas = novas.filter((aposta) => {
+    const chave = [...aposta.numeros].sort((x, y) => x - y).join(',')
+    if (chavesExistentes.has(chave)) return false
+    chavesExistentes.add(chave)
+    return true
+  })
   const inicio = doJogo.apostas.reduce((max, a) => Math.max(max, a.id), -1) + 1
+  if (!unicas.length) return { adicionadas: 0, duplicadas: novas.length }
   definir({
     ...atual,
     porJogo: {
@@ -175,15 +184,16 @@ export function adicionarApostas(jogoId: JogoId, novas: { nome: string; numeros:
         ...doJogo,
         apostas: [
           ...doJogo.apostas,
-          ...novas.map((a, i) => ({
+          ...unicas.map((a, i) => ({
             id: inicio + i,
             nome: a.nome.trim().slice(0, 80) || `Aposta ${inicio + i + 1}`,
-            numeros: a.numeros,
+            numeros: [...a.numeros].sort((x, y) => x - y),
           })),
         ],
       },
     },
   })
+  return { adicionadas: unicas.length, duplicadas: novas.length - unicas.length }
 }
 
 export function removerAposta(jogoId: JogoId, id: number) {

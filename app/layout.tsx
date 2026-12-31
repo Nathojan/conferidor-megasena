@@ -12,11 +12,7 @@ export const metadata: Metadata = {
     'Monte o volante, envie fotos ou digite suas apostas de Mega-Sena, Quina, Lotofácil, Lotomania, Timemania, Dupla Sena e Dia de Sorte e confira na hora quais acertaram.',
   generator: 'v0.app',
   icons: {
-    icon: [
-      { url: '/icon-light-32x32.png', media: '(prefers-color-scheme: light)' },
-      { url: '/icon-dark-32x32.png', media: '(prefers-color-scheme: dark)' },
-      { url: '/icon.svg', type: 'image/svg+xml' },
-    ],
+    icon: '/icon.svg',
     apple: '/apple-icon.png',
   },
 }

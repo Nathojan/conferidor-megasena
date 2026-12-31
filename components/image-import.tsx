@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { ImageUp, Loader2, X } from 'lucide-react'
 import { pad, parseNumeros, validarNumeros, type Jogo } from '@/lib/jogos'
+import type { ResultadoAdicao } from '@/lib/local-store'
 import { lerComTesseract } from '@/lib/ocr-local'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -10,7 +11,7 @@ import { Input } from '@/components/ui/input'
 type Rascunho = { chave: string; nome: string; numerosTexto: string }
 type Props = {
   jogo: Jogo
-  onAdicionar: (apostas: { nome: string; numeros: number[] }[]) => void
+  onAdicionar: (apostas: { nome: string; numeros: number[] }[]) => ResultadoAdicao
 }
 
 export function ImageImport({ jogo, onAdicionar }: Props) {
@@ -64,10 +65,16 @@ export function ImageImport({ jogo, onAdicionar }: Props) {
       setErros([`Jogo ${invalida + 1}: ${validarNumeros(apostas[invalida].numeros, jogo)}`])
       return
     }
-    onAdicionar(apostas)
+    const resultado = onAdicionar(apostas)
     setRascunhos([])
     setErros([])
-    setSucesso(`${apostas.length} aposta(s) salva(s) neste navegador.`)
+    setSucesso(
+      resultado.duplicadas
+        ? resultado.adicionadas
+          ? `${resultado.adicionadas} aposta(s) salva(s); ${resultado.duplicadas} duplicada(s) ignorada(s).`
+          : `Nenhuma aposta nova foi salva; ${resultado.duplicadas} duplicada(s) ignorada(s).`
+        : `${resultado.adicionadas} aposta(s) salva(s) neste navegador.`,
+    )
   }
 
   return (
