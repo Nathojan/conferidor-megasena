@@ -7,6 +7,13 @@ type ApiCaixa = {
   indicadorConcursoEspecial?: number
 }
 
+type ApiComunidade = {
+  concurso: number
+  data: string
+  dezenas: string[]
+  concursoEspecial?: boolean
+}
+
 function paraDezenas(lista: string[] | undefined, jogoId: JogoId): number[] | null {
   const jogo = JOGOS[jogoId]
   const todos = (lista ?? []).flatMap((v) => v.match(/\d+/g) ?? []).map(Number)
@@ -26,6 +33,33 @@ function formatarData(valor: string | null | undefined): string | null {
   return br ? valor : null
 }
 
+async function buscarApiComunidade(jogoId: JogoId, concurso: number | null): Promise<Resultado> {
+  const jogo = JOGOS[jogoId]
+  const res = await fetch(
+    `https://loteriascaixa-api.herokuapp.com/api/${jogo.slug}/${concurso ?? 'latest'}`,
+    {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(10000),
+    },
+  )
+  if (!res.ok) throw new Error(`COMUNIDADE_HTTP_${res.status}`)
+
+  const json = (await res.json()) as ApiComunidade
+  const dezenas = paraDezenas(json.dezenas, jogoId)
+  if (!dezenas || !Number.isInteger(json.concurso)) {
+    throw new Error('Resultado inválido na API comunitária')
+  }
+
+  return {
+    concurso: json.concurso,
+    data: formatarData(json.data),
+    dezenas,
+    fonte: 'oficial',
+    especial: Boolean(json.concursoEspecial),
+    ultimo: concurso === null,
+  }
+}
+
 async function buscarApiCaixa(jogoId: JogoId, concurso: number | null): Promise<Resultado> {
   const jogo = JOGOS[jogoId]
   const res = await fetch(`https://servicebus2.caixa.gov.br/portaldeloterias/api/${jogo.slug}/${concurso ?? ''}`, {
@@ -38,7 +72,7 @@ async function buscarApiCaixa(jogoId: JogoId, concurso: number | null): Promise<
       'User-Agent': 'Mozilla/5.0',
     },
   })
-  if (!res.ok) throw new Error('Resultado indisponível')
+  if (!res.ok) throw new Error(`CAIXA_HTTP_${res.status}`)
   const json = (await res.json()) as ApiCaixa
   const dezenas = paraDezenas(json.listaDezenas, jogoId)
   if (!dezenas) throw new Error('Resultado ainda não divulgado')
@@ -53,5 +87,17 @@ async function buscarApiCaixa(jogoId: JogoId, concurso: number | null): Promise<
 }
 
 export async function consultarResultado(jogoId: JogoId, concurso: number | null): Promise<Resultado> {
-  return buscarApiCaixa(jogoId, concurso)
+  try {
+    return await buscarApiComunidade(jogoId, concurso)
+  } catch (erroComunidade) {
+    console.warn('API comunitária de resultados indisponível; tentando a API da Caixa:', erroComunidade)
+    try {
+      return await buscarApiCaixa(jogoId, concurso)
+    } catch (erroCaixa) {
+      throw new AggregateError(
+        [erroComunidade, erroCaixa],
+        'Todas as fontes de resultados estão indisponíveis',
+      )
+    }
+  }
 }

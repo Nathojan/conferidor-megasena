@@ -50,13 +50,14 @@ A qualidade da leitura depende da nitidez da imagem e da legibilidade dos númer
 
 ## Resultados oficiais
 
-A aplicação consulta diretamente a API do portal oficial das Loterias CAIXA:
+A aplicação consulta primeiro uma API comunitária que disponibiliza os resultados das Loterias CAIXA e, se ela estiver indisponível, tenta a API do portal oficial:
 
 ```text
+https://loteriascaixa-api.herokuapp.com/api
 https://servicebus2.caixa.gov.br/portaldeloterias/api
 ```
 
-Também é possível inserir as dezenas sorteadas manualmente.
+Também é possível inserir as dezenas sorteadas manualmente. A API comunitária é um serviço de terceiros, sem vínculo oficial com a CAIXA; confirme os resultados no portal oficial.
 
 > **Observação:** este é um projeto independente, sem afiliação ou endosso da CAIXA. Ele não confere prêmios especiais como time do coração da Timemania, mês da sorte do Dia de Sorte ou o segundo sorteio da Dupla Sena. Confira sempre o resultado e as regras no [site oficial da CAIXA](https://loterias.caixa.gov.br/).
 

@@ -37,7 +37,8 @@ export function ResultPanel({ jogo, resultado }: Props) {
       const res = await fetch(`/api/resultado?${params}`)
       const json = await res.json()
       if (!res.ok) {
-        setMensagem(json.erro ?? 'Não foi possível buscar o resultado oficial.')
+        const erro = json.erro ?? 'Não foi possível buscar o resultado oficial.'
+        setMensagem(json.diagnostico ? `${erro} (diagnóstico: ${json.diagnostico})` : erro)
         return
       }
       const oficial = json as Resultado
