@@ -32,7 +32,7 @@ export function ImageImport({ jogo, onAdicionar }: Props) {
         if (!jogos.length) {
           setErros((e) => [
             ...e,
-            `${arquivo.name}: não encontrei linhas com ${jogo.sorteia} dezenas da ${jogo.nome}. Confira se o jogo selecionado é esse mesmo, tente um print mais nítido ou use o volante.`,
+            `${arquivo.name}: não encontrei apostas válidas da ${jogo.nome}. Confira se o jogo selecionado é esse mesmo, tente um print mais nítido ou use o volante.`,
           ])
           continue
         }
@@ -86,8 +86,9 @@ export function ImageImport({ jogo, onAdicionar }: Props) {
         {progresso ? <Loader2 className="size-6 animate-spin text-primary" aria-hidden /> : <ImageUp className="size-6 text-primary" aria-hidden />}
         <span className="font-medium">{progresso ?? 'Enviar fotos dos comprovantes'}</span>
         <span className="text-sm text-muted-foreground">
-          Pode selecionar várias de uma vez. A leitura procura linhas com {jogo.sorteia} dezenas da {jogo.nome}, direto no
-          seu navegador — revise antes de salvar.
+          Pode selecionar várias de uma vez. A leitura procura apostas com{' '}
+          {jogo.min === jogo.max ? `exatamente ${jogo.min}` : `de ${jogo.min} a ${jogo.max}`} dezenas da {jogo.nome}, direto
+          no seu navegador — revise antes de salvar.
         </span>
         <input
           id="imagens-apostas"
